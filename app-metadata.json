@@ -1,0 +1,12 @@
+{
+  "name": "Eonvelope",
+  "source": "https://dacid99.gitlab.io/eonvelope",
+  "docker_image": "dacid99/eonvelope:0.8.1",
+  "version": "0.8.1",
+  "repository": "https://github.com/waskevin/tnas-app-eonvelope",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "submission_status": "not_submitted"
+}
