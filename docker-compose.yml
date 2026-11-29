@@ -1,6 +1,38 @@
 services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DATABASE:-email_archive_django}
+      MARIADB_USER: ${DATABASE_USER:-eonvelope}
+      MARIADB_PASSWORD: ${DATABASE_PASSWORD:-change-this-db-password}
+      MARIADB_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD:-change-this-root-password}
+    volumes:
+      - ./mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 20s
+      interval: 10s
+      timeout: 5s
+      retries: 12
   eonvelope:
     image: dacid99/eonvelope:0.8.1
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      DATABASE: ${DATABASE:-email_archive_django}
+      DATABASE_USER: ${DATABASE_USER:-eonvelope}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-change-this-db-password}
+      DATABASE_HOST: db
+      DATABASE_PORT: 3306
+      DJANGO_SUPERUSER_PASSWORD: ${DJANGO_SUPERUSER_PASSWORD:-change-this-admin-password}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-key-before-production}
+    ports:
+      - "10007:443"
+    volumes:
+      - ./archive:/mnt/archive
+      - ./logs:/var/log/eonvelope
+    depends_on:
+      db:
+        condition: service_healthy

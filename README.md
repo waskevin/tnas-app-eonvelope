@@ -1,5 +1,7 @@
 # Eonvelope for TerraMaster TOS
 
+Eonvelope 是长期邮件归档与数字保存服务，支持 IMAP、POP、Exchange 和 JMAP，并提供可搜索 Web 界面。官方容器 HTTPS 端口为 443，NAS 映射端口为 10007；归档和日志分别持久化到 `/mnt/archive` 与 `/var/log/eonvelope`。
+
 用于 TerraMaster TOS 的容器应用说明与发布准备材料。
 
 ## 应用信息
