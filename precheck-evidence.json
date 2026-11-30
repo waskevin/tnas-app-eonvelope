@@ -8,7 +8,7 @@
   ],
   "evidence": "runtime_probe+screenshot",
   "precheck_status": "screenshot_captured",
-  "screenshot_path": "precheck-screenshots/eonvelope/x86_64/run.png",
-  "runtime_note": "x86_64 runtime probe returned the Eonvelope sign-in page over HTTPS; screenshot captured through a local read-only proxy",
+  "screenshot_path": "precheck-screenshots/eonvelope/x86_64/x86-https-301.png",
+  "runtime_note": "NAS x86_64 Eonvelope with the official MariaDB dependency, required environment variables, and persistent archive/log/database paths returned HTTPS HTTP 301 on temporary port 10007; the HTTPS page was captured and all temporary resources removed.",
   "submission_status": "not_submitted"
 }
